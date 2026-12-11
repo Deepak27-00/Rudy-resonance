@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resonance</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <div id="start" class="overlay">
+    <div class="panel">
+      <h1>Resonance</h1>
+      <p>Audio-reactive 3D visuals shaped by the frequency spectrum.</p>
+      <div class="buttons">
+        <label class="btn primary">Choose audio file
+          <input type="file" id="file-input" accept="audio/*" hidden>
+        </label>
+        <button class="btn" id="mic-btn">Use microphone</button>
+        <button class="btn" id="demo-btn">Play demo beat</button>
+      </div>
+      <p class="hint">…or drop an audio file anywhere</p>
+      <label class="theme-pick">Colour theme
+        <select id="theme-select"></select>
+      </label>
+      <p class="error" id="error"></p>
+    </div>
+  </div>
+
+  <div id="hud" hidden>
+    <div class="hud-left">
+      <div id="track"></div>
+      <div id="theme"></div>
+      <div id="meters" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    </div>
+    <div class="hud-right">
+      <button id="source-btn" class="chip">Change source</button>
+      <div class="keys"><kbd>Space</kbd> pause · <kbd>←</kbd><kbd>→</kbd> seek · <kbd>C</kbd> colours · <kbd>O</kbd> open file · <kbd>M</kbd> mic · <kbd>D</kbd> demo · <kbd>H</kbd> hide UI · <kbd>F</kbd> fullscreen · drag to orbit</div>
+    </div>
+  </div>
+
+  <div id="drop" class="overlay drop" hidden>Drop to play</div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

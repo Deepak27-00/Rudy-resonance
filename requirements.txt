@@ -1,0 +1,6 @@
+numpy>=2.0
+moderngl>=5.10
+moderngl-window>=3.0
+pyglet>=2.0
+sounddevice>=0.5
+soundfile>=0.12

@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.ua/
+
+# Screenshots taken with --screenshot; the ones in docs/ are kept for the README
+*.png
+!docs/screenshots/*.png
